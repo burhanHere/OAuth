@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>OAuth Test</title>
+  </head>
+  <body>
+    <h1>Login with Google</h1>
+    <button onclick="loginWithGoogle()">Login with Google</button>
+
+    <script>
+      function loginWithGoogle() {
+        // Redirect to backend Google login route
+        window.location.href = 'http://localhost:3003/auth/google';
+      }
+
+      // Optional: read token if redirected with token
+      const urlParams = new URLSearchParams(window.location.search);
+      const token = urlParams.get('token');
+      if (token) {
+        console.log('JWT Token:', token);
+        alert('Logged in! Check console for JWT token.');
+      }
+    </script>
+  </body>
+</html>
